@@ -44,9 +44,9 @@ export function MagneticButton({
     "relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors will-change-transform";
   const styles =
     variant === "primary"
-      ? "bg-gradient-aurora text-primary-foreground shadow-glow hover:brightness-110"
+      ? "bg-foreground text-background shadow-[0_10px_30px_-10px_oklch(0.2_0.03_265/0.6)] hover:bg-[oklch(0.45_0.17_24)]"
       : variant === "outline"
-      ? "border border-border bg-background/60 backdrop-blur hover:bg-background"
+      ? "border border-border bg-white/80 shadow-soft backdrop-blur hover:bg-white"
       : "text-foreground hover:text-primary";
 
   const inner = (

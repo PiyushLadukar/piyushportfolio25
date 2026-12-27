@@ -35,6 +35,7 @@
   --color-violet-glow: var(--violet-glow);
   --color-glass: var(--glass);
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -42,43 +43,44 @@
 :root {
   --radius: 0.875rem;
 
-  --background: oklch(0.99 0.005 250);
-  --foreground: oklch(0.18 0.03 265);
+  /* Light editorial theme */
+  --background: oklch(0.984 0.004 70);
+  --foreground: oklch(0.17 0.02 268);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 265);
+  --card-foreground: oklch(0.17 0.02 268);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.03 265);
+  --popover-foreground: oklch(0.17 0.02 268);
 
-  --primary: oklch(0.55 0.22 265);
+  --primary: oklch(0.55 0.21 25);
   --primary-foreground: oklch(0.99 0 0);
 
-  --secondary: oklch(0.96 0.01 250);
-  --secondary-foreground: oklch(0.2 0.03 265);
+  --secondary: oklch(0.955 0.012 30);
+  --secondary-foreground: oklch(0.2 0.02 268);
 
-  --muted: oklch(0.96 0.008 250);
-  --muted-foreground: oklch(0.5 0.03 260);
+  --muted: oklch(0.96 0.006 260);
+  --muted-foreground: oklch(0.5 0.02 265);
 
-  --accent: oklch(0.95 0.04 265);
-  --accent-foreground: oklch(0.25 0.08 265);
+  --accent: oklch(0.96 0.02 25);
+  --accent-foreground: oklch(0.35 0.12 25);
 
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.92 0.012 255);
-  --input: oklch(0.94 0.012 255);
-  --ring: oklch(0.65 0.2 265);
+  --border: oklch(0.9 0.01 50);
+  --input: oklch(0.92 0.008 260);
+  --ring: oklch(0.6 0.2 25);
 
   /* Brand accents */
-  --electric: oklch(0.62 0.24 260);      /* electric blue */
-  --cyan-glow: oklch(0.78 0.16 210);     /* cyan */
-  --violet-glow: oklch(0.62 0.24 295);   /* purple */
-  --glass: oklch(1 0 0 / 0.55);
+  --electric: oklch(0.56 0.21 25);
+  --cyan-glow: oklch(0.72 0.15 18);
+  --violet-glow: oklch(0.42 0.16 22);
+  --glass: oklch(1 0 0 / 0.7);
 
-  --gradient-primary: linear-gradient(135deg, oklch(0.62 0.24 260), oklch(0.62 0.24 295));
-  --gradient-aurora: linear-gradient(135deg, oklch(0.78 0.16 210) 0%, oklch(0.62 0.24 260) 50%, oklch(0.62 0.24 295) 100%);
-  --shadow-glow: 0 10px 40px -10px oklch(0.62 0.24 265 / 0.35);
-  --shadow-soft: 0 8px 30px -12px oklch(0.5 0.05 265 / 0.15);
+  --gradient-primary: linear-gradient(135deg, oklch(0.6 0.22 27), oklch(0.42 0.16 22));
+  --gradient-aurora: linear-gradient(120deg, oklch(0.66 0.2 30) 0%, oklch(0.55 0.22 25) 50%, oklch(0.38 0.14 20) 100%);
+  --shadow-glow: 0 12px 40px -12px oklch(0.55 0.21 25 / 0.45);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.02 265 / 0.04), 0 12px 32px -14px oklch(0.2 0.03 265 / 0.14);
 }
 
 @layer base {
@@ -95,7 +97,7 @@
 
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
-  ::selection { background: oklch(0.62 0.24 265 / 0.25); color: oklch(0.18 0.03 265); }
+  ::selection { background: oklch(0.55 0.21 25 / 0.2); color: oklch(0.17 0.02 268); }
 }
 
 @layer utilities {
@@ -115,20 +117,48 @@
   }
 
   .glass {
-    background: linear-gradient(135deg, oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.4));
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid oklch(1 0 0 / 0.6);
-    box-shadow: 0 1px 0 oklch(1 0 0 / 0.6) inset, var(--shadow-soft);
+    background: oklch(1 0 0 / 0.82);
+    border: 1px solid oklch(0.9 0.008 260 / 0.9);
+    box-shadow: var(--shadow-soft);
   }
   .glass-strong {
-    background: oklch(1 0 0 / 0.75);
-    backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid oklch(0.92 0.012 255 / 0.8);
+    background: oklch(1 0 0 / 0.8);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid oklch(0.9 0.008 260 / 0.9);
   }
-
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, oklch(0.3 0.03 265 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.3 0.03 265 / 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+  /* cursor-following spotlight: set --mx/--my on the element */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), oklch(0.55 0.21 25 / 0.08), transparent 60%);
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  .spotlight:hover::before { opacity: 1; }
+  .section-title .text-gradient {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    padding-right: 0.08em;
+    letter-spacing: -0.01em;
+  }
+  .hairline { border-color: var(--color-border); }
   .dots-bg {
-    background-image: radial-gradient(oklch(0.62 0.24 265 / 0.18) 1px, transparent 1px);
+    background-image: radial-gradient(oklch(0.55 0.21 25 / 0.12) 1px, transparent 1px);
     background-size: 26px 26px;
     mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 85%);
     -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 85%);
@@ -197,6 +227,77 @@
   .animate-drift-c { animation: drift-c 20s ease-in-out infinite; }
   .animate-breathe { animation: breathe 8s ease-in-out infinite; }
 
+  .corner-web path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .corner-web path { stroke-dashoffset: 0; }
+  @keyframes spin-in { to { stroke-dashoffset: 0; } }
+  .corner-web-auto path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: spin-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(0.6s + var(--d, 0ms));
+  }
+
+  /* spider climbing up and down its thread */
+  @keyframes yoyo {
+    0%, 100% { transform: translateY(0); }
+    45%, 55% { transform: translateY(-86px); }
+  }
+  .animate-yoyo { animation: yoyo 7s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: 1.8s; }
+
+  /* sense lines: short dashes that flare outward */
+  @keyframes sense {
+    0% { opacity: 0; transform: translateY(6px) scaleY(0.6); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-6px) scaleY(1); }
+  }
+  .sense-line { opacity: 0; }
+  .group:hover .sense-line { animation: sense 0.9s ease-out infinite; }
+
+  /* pendulum sway around the thread's anchor far above the card */
+  @keyframes hero-sway {
+    0%, 100% { transform: rotate(-0.9deg); }
+    50% { transform: rotate(0.9deg); }
+  }
+  .hero-sway { transform-origin: 50% -60vh; animation: hero-sway 6s ease-in-out infinite; }
+
+  @keyframes thread-drop {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+  }
+  .animate-thread-drop { animation: thread-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+  @keyframes beam { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .animate-beam { animation: beam 4.5s linear infinite; }
+
+  @keyframes leg-twitch {
+    0%, 86%, 100% { transform: rotate(0deg); }
+    90% { transform: rotate(4deg); }
+    95% { transform: rotate(-3deg); }
+  }
+  .spider-legs path { transform-box: fill-box; transform-origin: 100% 50%; animation: leg-twitch 3.2s ease-in-out infinite; }
+  .spider-legs path:nth-child(n+5) { transform-origin: 0% 50%; animation-delay: 0.4s; }
+  .spider-legs path:nth-child(2n) { animation-delay: 1.1s; }
+
+  /* spider rappelling onto a project card */
+  .hover-drop-thread { height: 0; transition: height 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .hover-drop-spider { opacity: 0; transform: scale(0.75) translateY(-6px); transition: opacity 0.25s, transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .group:hover .hover-drop-thread { height: 74px; }
+  .group:hover .hover-drop-spider { opacity: 1; transform: scale(0.75) translateY(0); }
+
+  /* a spider walking the footer thread, pausing now and then */
+  @keyframes footer-crawl {
+    0% { left: -40px; }
+    40% { left: 38%; }
+    48% { left: 38%; }
+    100% { left: calc(100% + 40px); }
+  }
+  .footer-crawl { animation: footer-crawl 24s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+  .footer-crawl .spider-legs path { animation-duration: 0.5s; }
+
   @keyframes marquee-x {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -221,4 +322,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .footer-crawl { display: none; }
 }
