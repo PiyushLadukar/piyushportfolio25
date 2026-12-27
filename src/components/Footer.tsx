@@ -49,7 +49,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border/60 py-4 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-        © {new Date().getFullYear()} {PROFILE.name} · Spun with silk &amp; TypeScript
+        <span className="text-foreground/80">With great power comes great responsibility</span>
+        <span className="mx-2 text-primary">·</span>© {new Date().getFullYear()} {PROFILE.name}
       </div>
     </footer>
   );
