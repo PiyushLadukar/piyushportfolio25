@@ -30,7 +30,7 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
 
 export function Achievements() {
   return (
-    <section id="achievements" className="relative px-6 py-28">
+    <section id="achievements" className="relative px-6 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading kicker="Achievements" title={<>A few <span className="text-gradient">milestones</span></>} />
 
