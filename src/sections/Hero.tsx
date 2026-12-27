@@ -1,250 +1,330 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, type MouseEvent } from "react";
 import { TypeAnimation } from "react-type-animation";
-import { FiGithub, FiLinkedin, FiMail, FiArrowDown, FiDownload, FiAward, FiCode, FiCpu, FiZap } from "react-icons/fi";
-import { PROFILE, ABOUT } from "@/constants/data";
+import { FiArrowDown, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
+import { PROFILE, EXPERIENCE } from "@/constants/data";
 import { MagneticButton } from "@/components/MagneticButton";
+import { SpiderWeb } from "@/components/SpiderWeb";
+import { Spider } from "@/components/SpiderDescent";
+import { CornerWeb } from "@/components/CornerWeb";
+import { Counter } from "./About";
+import portrait from "@/assets/profile/piyush-portrait.webp";
+
+const PROOF = [
+  { value: 110, suffix: "+", label: "Production code changes" },
+  { value: 7, suffix: "+", label: "Products shipped" },
+  { value: 12, suffix: "+", label: "Hackathons" },
+  { value: 25, suffix: "", label: "Open-source PRs merged" },
+];
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   // The typewriter re-renders text on a timer; only run it while the hero is on screen
   const inView = useInView(ref);
+  const current = EXPERIENCE[0];
+
   return (
-    <section ref={ref} id="home" className="relative isolate flex min-h-[100svh] items-center overflow-hidden px-6 pt-28">
-      {/* Hero-specific cinematic background */}
-      <HeroBackdrop />
+    <section ref={ref} id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-6 pb-6 pt-28">
+      {/* the web's hub sits above the portrait, which hangs from it */}
+      <SpiderWeb
+        cx={0.74}
+        cy={0.04}
+        className="absolute inset-0 -z-10 h-full w-full"
+        style={{
+          maskImage: "linear-gradient(to right, rgba(0,0,0,0.3), black 60%), linear-gradient(to bottom, black 70%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, rgba(0,0,0,0.3), black 60%), linear-gradient(to bottom, black 70%, transparent)",
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }}
+      />
 
-      {/* Floating glass stat cards (replaces vertical skill rails) */}
-      <FloatingCard className="left-3 top-[20%] hidden lg:flex" delay={0.4} icon={<FiAward />} label="CGPA" value="8.4" tint="from-cyan-glow/30" />
-      <FloatingCard className="left-6 bottom-[18%] hidden lg:flex" delay={0.6} icon={<FiCode />} label="Projects" value="7+" tint="from-violet-glow/30" />
-      <FloatingCard className="right-4 top-[18%] hidden lg:flex" delay={0.5} icon={<FiZap />} label="Hackathons" value="12+" tint="from-primary/30" />
-      <FloatingCard className="right-3 bottom-[22%] hidden lg:flex" delay={0.7} icon={<FiCpu />} label="Stack" value="Full" tint="from-cyan-glow/30" />
+      <CornerWeb auto className="pointer-events-none absolute left-0 top-0 -z-10 h-28 w-28 -scale-x-100 opacity-60 sm:h-40 sm:w-40" />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 lg:grid-cols-[1.25fr_0.9fr]">
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs"
+            transition={{ delay: 0.15, duration: 0.6, ease }}
+            className="flex flex-wrap items-center gap-2.5"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="inline-flex items-center gap-2 rounded-full border hairline bg-white/80 px-3 py-1.5 text-xs text-foreground/80 shadow-soft">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Open to roles &amp; founding-team builds
             </span>
-            <span className="text-muted-foreground">Available for opportunities · Remote / India</span>
+            {current.logo && (
+              <a
+                href={current.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border hairline bg-white/80 py-1 pl-1 pr-3 text-xs text-muted-foreground shadow-soft transition-colors hover:text-foreground"
+              >
+                <span className="flex h-6 items-center rounded-full border hairline bg-white px-2">
+                  <img src={current.logo} alt="" className="h-3.5 w-auto" />
+                </span>
+                Now: FDE Intern at {current.company}
+                <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            )}
           </motion.div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-            <Reveal>Hi, I'm</Reveal>{" "}
-            <Reveal delay={0.1}>
-              <span className="text-gradient">Piyush</span>
-            </Reveal>
-            <br />
-            <Reveal delay={0.2}>Rajendra</Reveal>{" "}
-            <Reveal delay={0.3}>Ladukar.</Reveal>
+          <h1 className="mt-7 font-display text-[44px] font-bold leading-[0.98] tracking-[-0.035em] sm:text-7xl lg:text-[80px]">
+            <Line delay={0.2}>I build AI</Line>
+            <Line delay={0.28}>products that</Line>
+            <Line delay={0.36}>
+              actually{" "}
+              <span className="relative inline-block">
+                <span className="serif-accent text-gradient pr-2 text-[1.1em]">ship.</span>
+                <Scribble />
+              </span>
+            </Line>
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.6 }}
-            className="mt-5 text-base text-muted-foreground sm:text-lg"
+            transition={{ delay: 0.55, duration: 0.7, ease }}
+            className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            Full-Stack Engineer · Backend · AI · Data Science
+            I'm <span className="font-medium text-foreground">Piyush Ladukar</span>, a Forward Deployed Engineer (FDE) &amp; AI engineer in India. I take
+            products from idea to production: LLM agents, backend APIs and civic-tech platforms used by real people.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-            className="mt-3 flex items-center gap-2 font-mono text-sm sm:text-base"
-          >
-            <span className="text-muted-foreground">{">"}</span>
-            {inView ? (
-              <TypeAnimation
-                sequence={PROFILE.roles as (string | number)[]}
-                wrapper="span"
-                speed={45}
-                className="text-gradient font-medium"
-                repeat={Infinity}
-              />
-            ) : (
-              <span className="text-gradient font-medium">{PROFILE.roles[0]}</span>
-            )}
-            <span className="ml-1 inline-block h-4 w-[2px] animate-pulse bg-primary" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton href="#projects" variant="primary">
-              View Projects <FiArrowDown />
-            </MagneticButton>
-            <MagneticButton href={PROFILE.resume} target="_blank" variant="outline">
-              <FiDownload /> Download Resume
-            </MagneticButton>
-            <MagneticButton href="#contact" variant="ghost">
-              Contact Me
-            </MagneticButton>
-          </motion.div>
-
-          {/* Quick stat strip — replaces vertical rails for mobile/visual interest */}
-          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.95 }}
-            className="mt-8 grid max-w-md grid-cols-4 gap-3"
+            transition={{ delay: 0.7, duration: 0.6, ease }}
+            className="mt-9 flex flex-wrap items-center gap-3"
           >
-            {ABOUT.stats.map((s) => (
-              <div key={s.label} className="rounded-xl glass px-2 py-3 text-center">
-                <div className="font-display text-lg font-bold text-gradient">
-                  {s.value}{s.suffix}
-                </div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</div>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.05 }}
-            className="mt-6 flex items-center gap-3 text-muted-foreground"
-          >
-            <a href={PROFILE.socials.github} target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full glass transition-all hover:-translate-y-0.5 hover:text-primary"><FiGithub /></a>
-            <a href={PROFILE.socials.linkedin} target="_blank" rel="noreferrer" className="grid h-10 w-10 place-items-center rounded-full glass transition-all hover:-translate-y-0.5 hover:text-primary"><FiLinkedin /></a>
-            <a href={PROFILE.socials.email} className="grid h-10 w-10 place-items-center rounded-full glass transition-all hover:-translate-y-0.5 hover:text-primary"><FiMail /></a>
+            <MagneticButton href="#projects" variant="primary">
+              See selected work <FiArrowDown />
+            </MagneticButton>
+            <MagneticButton href={PROFILE.resume} target="_blank" variant="outline">
+              <FiDownload /> Resume
+            </MagneticButton>
+            <div className="ml-1 flex items-center gap-1 text-muted-foreground">
+              <IconLink href={PROFILE.socials.github} label="GitHub"><FiGithub /></IconLink>
+              <IconLink href={PROFILE.socials.linkedin} label="LinkedIn"><FiLinkedin /></IconLink>
+              <IconLink href={PROFILE.socials.email} label="Email"><FiMail /></IconLink>
+            </div>
           </motion.div>
         </div>
 
-        {/* Avatar */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-          className="relative mx-auto aspect-square w-[260px] sm:w-[340px] md:w-[400px]"
-        >
-          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,_oklch(0.62_0.24_265/0.35),_transparent_60%)] blur-2xl animate-pulse-glow" />
-          <div className="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,_oklch(0.78_0.16_210),_oklch(0.62_0.24_260),_oklch(0.62_0.24_295),_oklch(0.78_0.16_210))] opacity-80" />
-          <div className="absolute inset-[6px] rounded-full bg-background" />
-          <div
-            aria-hidden
-            className="absolute inset-[-14px] animate-spin-reverse rounded-full border border-dashed border-primary/30"
-          />
-          <div className="absolute inset-[10px] overflow-hidden rounded-full glass-strong animate-float shadow-glow">
-            <img
-              src={PROFILE.avatar}
-              alt={PROFILE.name}
-              className="h-full w-full object-cover"
-              width={400}
-              height={400}
-            />
-          </div>
-          <div className="absolute -right-2 -top-2 h-3 w-3 rounded-full bg-cyan-glow shadow-glow animate-pulse" />
-          <div className="absolute -bottom-1 -left-3 h-2 w-2 rounded-full bg-violet-glow shadow-glow animate-pulse" />
-        </motion.div>
+        <HangingPortrait inView={inView} />
       </div>
 
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.3 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs text-muted-foreground md:flex"
+      {/* Proof + worked-with strip, all inside the first screen */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.95, duration: 0.7, ease }}
+        className="mx-auto mt-12 grid w-full max-w-6xl items-end gap-8 border-t hairline pt-7 lg:grid-cols-[0.8fr_1.4fr] lg:gap-12"
       >
-        <span>Scroll</span>
-        <div className="animate-nudge">
-          <FiArrowDown />
+        <div className="flex flex-col gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Worked with</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {EXPERIENCE.filter((e) => e.logo).map((e) => (
+              <a
+                key={e.company}
+                href={e.url}
+                target="_blank"
+                rel="noreferrer"
+                title={`${e.role} · ${e.company}`}
+                className="flex h-11 min-w-11 max-w-[120px] items-center justify-center rounded-xl border hairline bg-white px-2.5 py-2 shadow-soft transition-transform hover:-translate-y-0.5"
+              >
+                <img src={e.logo} alt={`${e.company} logo`} className="h-full w-auto max-w-full object-contain" />
+              </a>
+            ))}
+          </div>
         </div>
-      </motion.a>
+        <dl className="grid grid-cols-2 gap-y-5 sm:grid-cols-4">
+          {PROOF.map((p, i) => (
+            <div key={p.label} className={`pr-4 ${i > 0 ? "hairline sm:border-l sm:pl-5" : ""}`}>
+              <dt className="font-display text-3xl font-bold tracking-tight">
+                <Counter value={p.value} suffix={p.suffix} />
+              </dt>
+              <dd className="mt-1 text-xs leading-snug text-muted-foreground">{p.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </motion.div>
+
+      <ScrollCue />
     </section>
   );
 }
 
-function HeroBackdrop() {
+/** Hand-drawn crimson underline that spins itself under "ship." */
+function Scribble() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      {/* perspective grid floor */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[60%] opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, oklch(0.62 0.24 265 / 0.18) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.62 0.24 265 / 0.18) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          transform: "perspective(700px) rotateX(60deg)",
-          transformOrigin: "center bottom",
-          maskImage: "linear-gradient(to top, black 10%, transparent 80%)",
-          WebkitMaskImage: "linear-gradient(to top, black 10%, transparent 80%)",
-        }}
+    <svg aria-hidden viewBox="0 0 200 24" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-2 left-0 h-[0.28em] w-[92%] overflow-visible">
+      <motion.path
+        d="M3 15 C 45 4, 95 4, 140 10 S 190 16, 197 7"
+        fill="none"
+        stroke="oklch(0.55 0.21 25)"
+        strokeWidth="4"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ delay: 1.05, duration: 0.7, ease: "easeInOut" }}
       />
-      {/* aurora orbs */}
-      <div className="absolute -left-40 top-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,_oklch(0.78_0.16_210/0.45),_transparent_65%)] animate-drift-b" />
-      <div className="absolute -right-32 top-32 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,_oklch(0.62_0.24_295/0.40),_transparent_65%)] animate-drift-a" />
-      <div
-        className="absolute left-1/2 top-1/2 h-[700px] w-[700px] rounded-full blur-3xl animate-breathe
-          bg-[conic-gradient(from_0deg_at_50%_50%,_oklch(0.78_0.16_210/0.25),_oklch(0.62_0.24_295/0.30),_oklch(0.62_0.24_260/0.25),_oklch(0.78_0.16_210/0.25))]"
-      />
-      {/* soft vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,_transparent_40%,_oklch(0.99_0.005_250/0.6)_100%)]" />
+    </svg>
+  );
+}
+
+/** The portrait hangs from the web on a silk thread and sways gently. */
+function HangingPortrait({ inView }: { inView: boolean }) {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 140, damping: 18 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 140, damping: 18 });
+
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.div
+      // drops in on its thread
+      initial={{ y: -140, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.25, type: "spring", stiffness: 70, damping: 11, mass: 1.1 }}
+      className="group relative mx-auto w-full max-w-[330px] [perspective:1200px]"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <div className="hero-sway relative">
+        {/* silk thread up to the web's hub */}
+        <div aria-hidden className="absolute bottom-full left-1/2 hidden h-[100vh] w-px -translate-x-1/2 lg:block bg-gradient-to-t from-foreground/45 via-foreground/25 to-transparent" />
+        <div aria-hidden className="absolute -top-1.5 left-1/2 z-10 hidden h-3 w-3 lg:block -translate-x-1/2 rounded-full border-2 border-white bg-primary shadow-glow" />
+        {/* a resident spider climbing up and down the card's thread */}
+        <div aria-hidden className="absolute -top-[42px] left-1/2 z-20 hidden -translate-x-1/2 lg:block">
+          <div className="animate-yoyo">
+            <div className="scale-[0.8]"><Spider /></div>
+          </div>
+        </div>
+        <SenseLines />
+
+        {/* glow behind */}
+        <div className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,_oklch(0.68_0.17_22/0.32),_transparent)] blur-2xl" />
+
+        <motion.div style={{ rotateX: rx, rotateY: ry }} className="relative overflow-hidden rounded-[30px] bg-primary/25 p-[2px] shadow-glow">
+          {/* border beam: a bright arc of light circling the card's edge */}
+          <div aria-hidden className="absolute left-1/2 top-1/2 aspect-square w-[180%] animate-beam bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,oklch(0.7_0.2_28)_300deg,white_330deg,oklch(0.55_0.21_25)_345deg,transparent_360deg)]" />
+          <div className="relative overflow-hidden rounded-[28px] bg-card">
+            <img src={portrait} alt="Piyush Ladukar, Forward Deployed Engineer (FDE) and AI engineer in India" width={800} height={1000} className="aspect-[4/5] w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+
+            <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl border border-white/20 bg-black/35 p-3.5 backdrop-blur-md">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="font-display text-base font-semibold text-white">{PROFILE.shortName}</div>
+                  <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/75">
+                    <FiMapPin className="text-[10px]" /> India · Remote friendly
+                  </div>
+                </div>
+                <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-emerald-200">
+                  Available
+                </span>
+              </div>
+              <div className="mt-2.5 border-t border-white/15 pt-2.5 font-mono text-[11px] text-white/85">
+                <span className="text-white/50">$ role --is </span>
+                {inView ? (
+                  <TypeAnimation
+                    sequence={PROFILE.roles as (string | number)[]}
+                    wrapper="span"
+                    speed={45}
+                    className="font-medium text-rose-200"
+                    repeat={Infinity}
+                    cursor={false}
+                  />
+                ) : (
+                  <span className="font-medium text-rose-200">{PROFILE.roles[0]}</span>
+                )}
+                <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-pulse bg-rose-200" />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+/** Comic "sense" dashes that flare around the portrait on hover. */
+function SenseLines() {
+  const lines = [
+    { left: "-9%", top: "16%", rot: -55 },
+    { left: "-12%", top: "28%", rot: -75 },
+    { left: "-10%", top: "40%", rot: -95 },
+    { left: "105%", top: "16%", rot: 55 },
+    { left: "108%", top: "28%", rot: 75 },
+    { left: "106%", top: "40%", rot: 95 },
+  ];
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-20">
+      {lines.map((l, i) => (
+        <span key={i} className="absolute" style={{ left: l.left, top: l.top, transform: `rotate(${l.rot}deg)` }}>
+          <span className="sense-line block h-5 w-[3px] rounded-full bg-primary" style={{ animationDelay: `${(i % 3) * 0.12}s` }} />
+        </span>
+      ))}
     </div>
   );
 }
 
-
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function ScrollCue() {
   return (
-    <span className="inline-block overflow-hidden align-bottom">
+    <motion.a
+      href="#about"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1.6, duration: 0.8 }}
+      className="group mx-auto mt-6 hidden flex-col items-center gap-2 text-muted-foreground md:flex"
+    >
+      <span className="font-mono text-[10px] uppercase tracking-[0.3em] transition-colors group-hover:text-primary">Begin the story</span>
+      <span className="relative h-9 w-px overflow-hidden bg-foreground/10">
+        <span className="absolute inset-x-0 top-0 h-1/2 animate-thread-drop bg-primary" />
+      </span>
+    </motion.a>
+  );
+}
+
+function IconLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target={href.startsWith("mailto:") ? undefined : "_blank"}
+      rel="noreferrer"
+      aria-label={label}
+      className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-white hover:text-foreground hover:shadow-soft"
+    >
+      {children}
+    </a>
+  );
+}
+
+function Line({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <span className="block overflow-hidden pb-[0.12em]">
       <motion.span
-        initial={{ y: "100%" }}
+        initial={{ y: "105%" }}
         animate={{ y: 0 }}
-        transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="inline-block"
+        transition={{ delay, duration: 0.9, ease }}
+        className="block"
       >
         {children}
       </motion.span>
     </span>
-  );
-}
-
-function FloatingCard({
-  className = "",
-  delay = 0,
-  icon,
-  label,
-  value,
-  tint = "from-primary/30",
-}: {
-  className?: string;
-  delay?: number;
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  tint?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.9 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className={`pointer-events-none absolute z-0 ${className}`}
-    >
-      <div
-        style={{ animationDuration: `${4 + (delay % 1) * 2}s` }}
-        className="relative flex animate-bob items-center gap-3 rounded-2xl glass px-4 py-3 shadow-glow"
-      >
-        <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${tint} to-transparent opacity-60`} />
-        <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-background/70 text-primary">
-          {icon}
-        </span>
-        <div className="relative">
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
-          <div className="font-display text-base font-bold">{value}</div>
-        </div>
-      </div>
-    </motion.div>
   );
 }
