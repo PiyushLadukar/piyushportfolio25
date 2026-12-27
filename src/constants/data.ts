@@ -7,13 +7,17 @@ import secondbrain from "@/assets/projects/secondbrain.webp";
 import blocksbypi from "@/assets/projects/blocksbypi.webp";
 import orbit from "@/assets/projects/orbit.webp";
 import nocap from "@/assets/projects/nocap.webp";
+import avatarImg from "@/assets/profile/piyush.webp";
+import ivyhutsLogo from "@/assets/logos/ivyhuts.webp";
+import tbeLogo from "@/assets/logos/tbe.webp";
+import esmLogo from "@/assets/logos/esm.webp";
 
 export const PROFILE = {
   name: "Piyush Rajendra Ladukar",
   shortName: "Piyush Ladukar",
   username: "PiyushLadukar",
-  avatar: "https://github.com/PiyushLadukar.png",
-  title: "Full-Stack Engineer · Backend · AI · Data Science",
+  avatar: avatarImg,
+  title: "Forward Deployed Engineer (FDE) · AI Engineer · Full-Stack",
   email: "work.piyushladukar@gmail.com",
   phone: "+91 8668720984",
   resume: "/Piyush_Rajendra_Ladukar_Resume.pdf",
@@ -24,6 +28,8 @@ export const PROFILE = {
     email: "mailto:work.piyushladukar@gmail.com",
   },
   roles: [
+    "Forward Deployed Engineer",
+    1800,
     "AI Engineer",
     1800,
     "Backend Developer",
@@ -248,6 +254,8 @@ export const VOLUNTEER: Volunteer[] = [
 export type ExperienceEntry = {
   role: string;
   company: string;
+  logo?: string;
+  url?: string;
   period: string;
   summary?: string;
   metrics?: { label: string; value: number; suffix: string }[];
@@ -259,6 +267,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     role: "Forward Deployed Engineer (FDE) Intern",
     company: "Ivyhuts",
+    logo: ivyhutsLogo,
+    url: "https://ivyhuts.com",
     period: "Jul 2026 — Present",
     summary:
       "Worked on full-stack student housing and CRM applications, building AI-powered solutions, backend APIs, and scalable application infrastructure.",
@@ -293,9 +303,11 @@ export const EXPERIENCE: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Full Stack Developer Intern",
-    company: "Smart Start Pvt. Ltd.",
-    period: "Jul 2026 — Present",
+    role: "AI Intern",
+    company: "The Boring Education",
+    logo: tbeLogo,
+    url: "https://www.theboringeducation.com/",
+    period: "Jan 2026 — Jun 2026",
     bullets: [
       "Developed and maintained 10+ full-stack features using Python, FastAPI, React.js, and Next.js for scalable business applications",
       "Built and integrated 15+ REST API endpoints enabling seamless communication between frontend interfaces and backend services",
@@ -322,6 +334,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     role: "Backend Developer Intern",
     company: "ESM Pvt. Ltd",
+    logo: esmLogo,
+    url: "https://esm.co.in/",
     period: "Aug 2025 — Nov 2025",
     bullets: [
       "Built secure REST APIs powering enterprise backend systems",
@@ -341,10 +355,51 @@ export const ACHIEVEMENTS = [
 ];
 
 export const NAV = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "Impact" },
+  { href: "#projects", label: "Work" },
   { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Stack" },
   { href: "#contact", label: "Contact" },
+];
+
+export type OpenSourceContribution = {
+  name: string;
+  repo: string;
+  live?: string;
+  description: string;
+  merged: number;
+  highlights: string[];
+  tech: string[];
+};
+
+// Merged PR counts and highlights from github.com/pulls?q=author:PiyushLadukar
+export const OPEN_SOURCE: OpenSourceContribution[] = [
+  {
+    name: "Saransh",
+    repo: "https://github.com/imsks/Saransh",
+    live: "https://saransh-app.vercel.app",
+    description: "An open-source alternative to InShorts: short-form news for Bharat.",
+    merged: 14,
+    highlights: [
+      "Built the PostgreSQL foundation and story schema",
+      "Shipped Google sign-in with 90-day sessions, replacing the waitlist",
+      "Added the Feed Mix composer and the reader's Edition at /read",
+      "Set up PostHog analytics across the landing page and app",
+    ],
+    tech: ["TypeScript", "Next.js", "Python", "PostgreSQL", "PostHog"],
+  },
+  {
+    name: "Rajniti",
+    repo: "https://github.com/imsks/Rajniti",
+    live: "https://rajniti-app.vercel.app/",
+    description: "Know who your vote goes to: an open civic-tech platform for Indian politics.",
+    merged: 11,
+    highlights: [
+      "Implemented Google auth and the onboarding flow with user persistence",
+      "Built the MP ranking and performance UI",
+      "Added AI-written summaries for every MP and MLA",
+      "Added a Report Inaccuracy flow and normalised party data",
+    ],
+    tech: ["TypeScript", "Next.js", "Supabase", "Python"],
+  },
 ];
