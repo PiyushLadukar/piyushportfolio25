@@ -3,6 +3,7 @@ import { FiCalendar, FiMapPin, FiHeart } from "react-icons/fi";
 import { VOLUNTEER } from "@/constants/data";
 import { SectionHeading } from "./About";
 import { CornerWeb } from "@/components/CornerWeb";
+import { SmartImg } from "@/components/Skeletons";
 
 export function Volunteer() {
   return (
@@ -48,11 +49,13 @@ export function Volunteer() {
               <div className="relative flex flex-col gap-5 sm:flex-row sm:items-stretch">
                 {/* image */}
                 <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl sm:h-36 sm:w-36">
-                  <img
+                  <SmartImg
                     src={v.image}
-                    alt={v.organization}
+                    alt={`${v.position}, ${v.organization}`}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                    decoding="async"
+                    wrapperClassName="h-full w-full"
+                    className="h-full w-full object-cover group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-background/50 via-transparent to-transparent" />
                   <div className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground/80 backdrop-blur">

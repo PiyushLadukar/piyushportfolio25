@@ -12,21 +12,29 @@ export function Navbar() {
 
   const [active, setActive] = useState<string | null>(null);
 
-  // scroll-spy: the section crossing the middle of the viewport is "active"
+  // scroll-spy: the last section whose top has passed the middle of the
+  // viewport is "active". Sections are looked up on every check because the
+  // lazily loaded ones replace their skeletons after mount.
   useEffect(() => {
-    const els = NAV.map((n) => document.querySelector(n.href)).filter(Boolean) as Element[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    const onTop = () => window.scrollY < 200 && setActive(null);
-    window.addEventListener("scroll", onTop, { passive: true });
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.5;
+      let found: string | null = null;
+      for (const n of NAV) {
+        const el = document.querySelector(n.href);
+        if (el && el.getBoundingClientRect().top <= mid) found = n.href;
+      }
+      setActive(window.scrollY < 200 ? null : found);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onTop);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
     };
   }, []);
 

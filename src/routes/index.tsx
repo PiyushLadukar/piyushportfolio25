@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useLenis } from "@/hooks/useLenis";
 import { Background } from "@/components/Background";
@@ -6,16 +7,18 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SpiderDescent } from "@/components/SpiderDescent";
 import { WebShooter } from "@/components/WebShooter";
-import { WebCursor } from "@/components/WebCursor";
 import { VelocityRibbons } from "@/components/VelocityRibbons";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
-import { Skills } from "@/sections/Skills";
-import { Projects } from "@/sections/Projects";
-import { Experience } from "@/sections/Experience";
-import { Volunteer } from "@/sections/Volunteer";
-import { OpenSource } from "@/sections/OpenSource";
-import { Contact } from "@/sections/Contact";
+import { SectionSkeleton } from "@/components/Skeletons";
+
+// Everything below the fold ships in its own chunk, so the hero paints sooner.
+const Projects = lazy(() => import("@/sections/Projects").then((m) => ({ default: m.Projects })));
+const Experience = lazy(() => import("@/sections/Experience").then((m) => ({ default: m.Experience })));
+const Skills = lazy(() => import("@/sections/Skills").then((m) => ({ default: m.Skills })));
+const Volunteer = lazy(() => import("@/sections/Volunteer").then((m) => ({ default: m.Volunteer })));
+const OpenSource = lazy(() => import("@/sections/OpenSource").then((m) => ({ default: m.OpenSource })));
+const Contact = lazy(() => import("@/sections/Contact").then((m) => ({ default: m.Contact })));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -57,16 +60,27 @@ function Index() {
       <Navbar />
       <SpiderDescent />
       <WebShooter />
-      <WebCursor />
       <Hero />
       <VelocityRibbons />
       <About />
-      <Projects />
-      <Experience />
-      <Skills />
-      <Volunteer />
-      <OpenSource />
-      <Contact />
+      <Suspense fallback={<SectionSkeleton id="projects" variant="grid" />}>
+        <Projects />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton id="experience" variant="rows" />}>
+        <Experience />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton id="skills" variant="grid" />}>
+        <Skills />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton id="volunteer" variant="split" />}>
+        <Volunteer />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton id="opensource" variant="split" />}>
+        <OpenSource />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton id="contact" variant="split" />}>
+        <Contact />
+      </Suspense>
       <Footer />
     </main>
   );

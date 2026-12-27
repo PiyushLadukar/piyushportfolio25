@@ -5,6 +5,7 @@ import { PROJECTS, type Project } from "@/constants/data";
 import { SectionHeading } from "./About";
 import { getTechIcon } from "@/constants/techIcons";
 import { Spider } from "@/components/SpiderDescent";
+import { SmartImg } from "@/components/Skeletons";
 import { CornerWeb } from "@/components/CornerWeb";
 
 // strongest work first, the rest in their original order
@@ -85,11 +86,12 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => vo
         className="relative block overflow-hidden rounded-[20px] bg-secondary text-left"
         style={{ transform: "translateZ(30px)" }}
       >
-        <img
+        <SmartImg
           src={p.image}
-          alt={p.name}
+          alt={`${p.name}: ${p.tagline}`}
           loading="lazy"
-          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          decoding="async"
+          className="aspect-[16/10] w-full object-cover object-top group-hover:scale-[1.05]"
         />
         <span className="absolute bottom-3 right-3 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-foreground text-background opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <FiArrowUpRight />
