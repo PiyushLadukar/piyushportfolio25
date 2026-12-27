@@ -220,10 +220,11 @@ export function SectionHeading({
         <DecryptText text={kicker} duration={1100} />
       </motion.div>
       <motion.h2
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        // the title wipes up from behind a mask, like a line of type being set
+        initial={{ opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" }}
+        whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 -25% 0)" }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="section-title font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-6xl"
       >
         {title}

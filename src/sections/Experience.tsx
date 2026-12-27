@@ -92,11 +92,18 @@ export function Experience() {
                   {e.metrics && <ExperienceMetrics metrics={e.metrics} />}
 
                   <ul className="mt-6 space-y-2.5">
-                    {e.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-foreground/80">
+                    {e.bullets.map((b, bi) => (
+                      <motion.li
+                        key={b}
+                        initial={{ opacity: 0, x: -16 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-30px" }}
+                        transition={{ delay: bi * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex gap-3 text-[15px] leading-relaxed text-foreground/80"
+                      >
                         <span className="mt-[11px] inline-block h-[3px] w-3 shrink-0 rounded-full bg-gradient-aurora" />
                         {b}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
 

@@ -1,4 +1,4 @@
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef, type MouseEvent } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { FiArrowDown, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
@@ -24,6 +24,11 @@ export function Hero() {
   // The typewriter re-renders text on a timer; only run it while the hero is on screen
   const inView = useInView(ref);
   const current = EXPERIENCE[0];
+  // as the hero scrolls away, its content drifts up and fades: a parallax exit
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const exitY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const exitOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+  const exitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   return (
     <section ref={ref} id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-6 pb-6 pt-28">
@@ -42,7 +47,7 @@ export function Hero() {
 
       <CornerWeb auto className="pointer-events-none absolute left-0 top-0 -z-10 h-28 w-28 -scale-x-100 opacity-60 sm:h-40 sm:w-40" />
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 lg:grid-cols-[1.25fr_0.9fr]">
+      <motion.div style={{ y: exitY, opacity: exitOpacity, scale: exitScale }} className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 lg:grid-cols-[1.25fr_0.9fr]">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -116,7 +121,7 @@ export function Hero() {
         </div>
 
         <HangingPortrait inView={inView} />
-      </div>
+      </motion.div>
 
       {/* Proof + worked-with strip, all inside the first screen */}
       <motion.div
@@ -223,7 +228,7 @@ function HangingPortrait({ inView }: { inView: boolean }) {
           {/* border beam: a bright arc of light circling the card's edge */}
           <div aria-hidden className="absolute left-1/2 top-1/2 aspect-square w-[180%] animate-beam bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,oklch(0.7_0.2_28)_300deg,white_330deg,oklch(0.55_0.21_25)_345deg,transparent_360deg)]" />
           <div className="relative overflow-hidden rounded-[28px] bg-card">
-            <img src={portrait} alt="Piyush Ladukar, Forward Deployed Engineer (FDE) and AI engineer in India" width={800} height={1000} className="aspect-[4/5] w-full object-cover" />
+            <img src={portrait} alt="Piyush Ladukar, Forward Deployed Engineer (FDE) and AI engineer in India" fetchPriority="high" decoding="async" width={800} height={1000} className="aspect-[4/5] w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
             <div className="absolute inset-x-3.5 bottom-3.5 rounded-2xl border border-white/20 bg-black/35 p-3.5 backdrop-blur-md">
