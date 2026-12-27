@@ -10,6 +10,26 @@ export function Navbar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.2 });
 
+  const [active, setActive] = useState<string | null>(null);
+
+  // scroll-spy: the section crossing the middle of the viewport is "active"
+  useEffect(() => {
+    const els = NAV.map((n) => document.querySelector(n.href)).filter(Boolean) as Element[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    const onTop = () => window.scrollY < 200 && setActive(null);
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -29,8 +49,8 @@ export function Navbar() {
         }`}
       >
         <a href="#home" className="group flex items-center gap-2 pl-2">
-          <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-aurora text-sm font-bold text-white shadow-glow">
-            P
+          <span className="relative h-8 w-8 overflow-hidden rounded-full bg-gradient-aurora p-[2px] shadow-glow">
+            <img src={PROFILE.avatar} alt="" aria-hidden className="h-full w-full rounded-full object-cover object-top" />
           </span>
           <span className="hidden font-display text-sm font-semibold tracking-tight sm:block">
             {PROFILE.shortName}
@@ -38,15 +58,28 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {n.label}
-            </a>
-          ))}
+          {NAV.map((n) => {
+            const on = active === n.href;
+            return (
+              <a
+                key={n.href}
+                href={n.href}
+                aria-current={on ? "location" : undefined}
+                className={`relative isolate rounded-full px-3 py-1.5 text-sm transition-colors hover:text-foreground ${on ? "text-foreground" : "text-muted-foreground"}`}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-secondary"
+                  >
+                    <span className="absolute -bottom-[3px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" />
+                  </motion.span>
+                )}
+                {n.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden md:block">
