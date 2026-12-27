@@ -2,16 +2,18 @@ import { motion } from "framer-motion";
 import { FiCalendar, FiMapPin, FiHeart } from "react-icons/fi";
 import { VOLUNTEER } from "@/constants/data";
 import { SectionHeading } from "./About";
+import { CornerWeb } from "@/components/CornerWeb";
 
 export function Volunteer() {
   return (
-    <section id="volunteer" className="relative px-6 py-28">
+    <section id="volunteer" className="relative px-6 py-14 md:py-20">
       {/* soft ambient gradient */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-20 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,_oklch(0.62_0.24_295/0.18),_transparent_65%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-20 -z-10 mx-auto h-[420px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,_oklch(0.42_0.16_22/0.18),_transparent_65%)] blur-3xl" />
 
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          kicker="Volunteering"
+          index="05"
+          kicker="Allies & community"
           title={<>Beyond <span className="text-gradient">the code</span></>}
         />
         <p className="mt-4 max-w-2xl text-muted-foreground">
@@ -36,11 +38,12 @@ export function Volunteer() {
             >
               {/* gradient aurora border on hover */}
               <div className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100
-                bg-[conic-gradient(from_140deg,_oklch(0.78_0.16_210/0.55),_oklch(0.62_0.24_295/0.55),_oklch(0.62_0.24_260/0.55),_oklch(0.78_0.16_210/0.55))]"
+                bg-[conic-gradient(from_140deg,_oklch(0.72_0.15_18/0.55),_oklch(0.42_0.16_22/0.55),_oklch(0.56_0.21_25/0.55),_oklch(0.72_0.15_18/0.55))]"
                 style={{ WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor" as never, maskComposite: "exclude", padding: 1 }} />
+              <CornerWeb className="absolute right-0 top-0 h-24 w-24" />
               {/* cursor spotlight */}
               <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100
-                bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),_oklch(0.62_0.24_265/0.12),_transparent_60%)]" />
+                bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),_oklch(0.56_0.21_25/0.12),_transparent_60%)]" />
 
               <div className="relative flex flex-col gap-5 sm:flex-row sm:items-stretch">
                 {/* image */}
@@ -53,7 +56,7 @@ export function Volunteer() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-tr from-background/50 via-transparent to-transparent" />
                   <div className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground/80 backdrop-blur">
-                    <FiHeart className="text-rose-500" /> Volunteer
+                    <FiHeart className="text-primary" /> Volunteer
                   </div>
                 </div>
 

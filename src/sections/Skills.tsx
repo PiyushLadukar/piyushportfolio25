@@ -2,12 +2,13 @@ import { motion } from "framer-motion";
 import { SKILLS, MARQUEE } from "@/constants/data";
 import { SectionHeading } from "./About";
 import { getTechIcon } from "@/constants/techIcons";
+import { CornerWeb } from "@/components/CornerWeb";
 
 export function Skills() {
   return (
-    <section id="skills" className="relative px-6 py-28">
+    <section id="skills" className="relative px-6 py-14 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading kicker="Skills" title={<>The <span className="text-gradient">toolkit</span> I build with</>} />
+        <SectionHeading index="04" kicker="Arsenal" title={<>The <span className="text-gradient">toolkit</span> I build with</>} />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILLS.map((cat, i) => (
@@ -23,16 +24,17 @@ export function Skills() {
                 e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
                 e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
               }}
-              className="group relative overflow-hidden rounded-2xl glass p-6"
+              className="group relative overflow-hidden rounded-2xl glass p-6 transition-[border-color,box-shadow] duration-500 hover:border-primary/30 hover:shadow-glow"
             >
-              {/* gradient border on hover */}
-              <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100
-                bg-[conic-gradient(from_var(--a,0deg)_at_var(--mx,50%)_var(--my,50%),_oklch(0.78_0.16_210/0.35),_oklch(0.62_0.24_295/0.35),_transparent_40%)]" />
-              <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),_oklch(0.62_0.24_265/0.14),_transparent_60%)]" />
+              <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),_oklch(0.56_0.21_25/0.08),_transparent_60%)]" />
 
-              <div className="relative mb-4 flex items-center justify-between">
+              <CornerWeb className="absolute right-0 top-0 h-20 w-20" />
+
+              <div className="relative mb-4 flex items-center justify-between pr-10">
                 <h3 className="font-display text-lg font-semibold">{cat.category}</h3>
-                <span className="rounded-full bg-background/60 px-2 py-0.5 text-[10px] text-muted-foreground">{cat.items.length}</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  Strand {String(i + 1).padStart(2, "0")} · {cat.items.length}
+                </span>
               </div>
               <div className="relative flex flex-wrap gap-2">
                 {cat.items.map((s, idx) => {
