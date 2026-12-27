@@ -1,0 +1,23 @@
+# Piyush Ladukar
+
+> Piyush Rajendra Ladukar is a Forward Deployed Engineer (FDE) and AI engineer based in India. He builds LLM agents, AI products, backend APIs and full-stack platforms, and takes them from idea to production.
+
+- Site: https://piyushladukar.vercel.app/
+- GitHub: https://github.com/PiyushLadukar
+- LinkedIn: https://www.linkedin.com/in/piyush-ladukar/
+- Email: work.piyushladukar@gmail.com
+- Resume: https://piyushladukar.vercel.app/Piyush_Rajendra_Ladukar_Resume.pdf
+
+## Experience
+- Forward Deployed Engineer (FDE) Intern, Ivyhuts (Jul 2026 to present): full-stack student housing and CRM applications, an AI-powered CRM assistant built on Groq LLMs, 13+ REST APIs integrated, 110+ production code changes.
+- AI Intern, The Boring Education (Jan 2026 to Jun 2026)
+
+## Selected work
+- LokDrishti: AI civic intelligence for India's parliament (543 MPs tracked)
+- AatankDrishti: global terrorism intelligence dashboard
+- Orbit: AI job application copilot
+- Anomax: AI anomaly detection for electricity consumption, published in IJVRA
+- Open source: 25 merged pull requests across Saransh and Rajniti
+
+## Skills
+Python, FastAPI, TypeScript, React, Next.js, Node.js, PostgreSQL, MongoDB, Supabase, LangChain, RAG, LLM agents, Docker
