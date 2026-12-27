@@ -4,6 +4,7 @@ import { FiGithub, FiLinkedin, FiMail, FiPhone, FiSend, FiCheck, FiAlertCircle, 
 import { PROFILE } from "@/constants/data";
 import { SectionHeading } from "./About";
 import { MagneticButton } from "@/components/MagneticButton";
+import { Web3DLazy } from "@/components/Web3DLazy";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -49,15 +50,33 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative px-6 py-28">
+    <section id="contact" className="relative px-6 py-14 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          kicker="Contact"
-          title={<>Let's <span className="text-gradient">build something</span> together</>}
-        />
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Open to internships, full-time roles, and collaborative builds. Drop a message — it lands straight in my inbox, I usually reply within a day.
-        </p>
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <SectionHeading
+              index="07"
+              kicker="Send a signal"
+              title={<>Have something ambitious?<br />Let's <span className="text-gradient">build it.</span></>}
+            />
+            <p className="mt-6 max-w-xl text-muted-foreground">
+              Open to full-time roles, internships and early-stage teams. Messages land straight in my inbox, and I usually reply within a day.
+            </p>
+            <a
+              href={PROFILE.socials.email}
+              className="group mt-5 inline-flex items-center gap-2 font-display text-lg font-semibold underline decoration-border decoration-2 underline-offset-[6px] transition-colors hover:decoration-primary"
+            >
+              {PROFILE.email}
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+          <div className="relative">
+            <Web3DLazy className="h-[320px] w-full sm:h-[400px]" />
+            <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              Click the web to send a signal
+            </span>
+          </div>
+        </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
           <motion.div
